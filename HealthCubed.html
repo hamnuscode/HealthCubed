@@ -106,8 +106,8 @@
 }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #1a1a1a; overflow: hidden; }
-    #root { width: 100%; height: 100%; overflow: hidden; }
+    html, body { margin: 0; padding: 0; width: 100%; min-height: 100vh; background: #1a1a1a; display: flex; align-items: center; justify-content: center; }
+    #root { display: flex; align-items: center; justify-content: center; padding: 40px 0; }
     @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
     @keyframes tabFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -51516,7 +51516,7 @@ var ErrorBoundary = (function() {
 
 try {
   var appRoot = ReactDOM.createRoot(document.getElementById('root'));
-  appRoot.render(React.createElement(ErrorBoundary, null, React.createElement(App)));
+  appRoot.render(React.createElement(ErrorBoundary, null, React.createElement(IOSDevice, null, React.createElement(App))));
 } catch(e) {
   document.getElementById('root').innerHTML =
     '<div style="font:14px monospace;color:#fff;padding:24px;white-space:pre-wrap">' +
