@@ -2241,6 +2241,31 @@ function ConfirmDialog({
     }
   }, confirmLabel))));
 }
+class ErrorBoundary extends React.Component {
+  constructor(p) {
+    super(p);
+    this.state = {
+      err: null
+    };
+  }
+  static getDerivedStateFromError(e) {
+    return {
+      err: e
+    };
+  }
+  render() {
+    if (this.state.err) return React.createElement('div', {
+      style: {
+        padding: 24,
+        fontFamily: 'monospace',
+        color: '#c00',
+        background: '#fff',
+        borderRadius: 12
+      }
+    }, 'Error: ' + this.state.err.message);
+    return this.props.children;
+  }
+}
 
 // expose
 Object.assign(window, {
@@ -2261,7 +2286,8 @@ Object.assign(window, {
   BottomSheet,
   SegmentedControl,
   EmptyState,
-  ConfirmDialog
+  ConfirmDialog,
+  ErrorBoundary
 });
 // HealthCubed — bottom sheets / overlays
 
