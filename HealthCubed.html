@@ -15089,7 +15089,6 @@ Object.assign(window, {
   EmptyState,
   ConfirmDialog
 });
-
 // HealthCubed — bottom sheets / overlays
 
 // ─── ADD FOOD SHEET ──────────────────────────────────────
@@ -15432,7 +15431,7 @@ function AddInteractionSheet({
   const [note, setNote] = React.useState('');
   const [customMode, setCustomMode] = React.useState(false);
   const [customName, setCustomName] = React.useState('');
-  const contacts = [['Sam K.', '#E8C5A8'], ['Maya R.', '#B5C8B8'], ['Dad', '#A3B5C0'], ['Mom', '#D8B5A0'], ['Jules', '#B8C0D0'], ['Alex', '#C8B5A0']];
+  const contacts = [['Sam K.', T.sage], ['Maya R.', T.mist], ['Dad', T.clay], ['Mom', T.sand], ['Jules', T.warning], ['Alex', T.ink2]];
   const moods = [{
     value: 0,
     label: 'Tough'
@@ -17308,6 +17307,245 @@ function InteractiveGraph({
     }
   }, "today")));
 }
+function TypewriterText({
+  text,
+  speed = 12
+}) {
+  const [shown, setShown] = React.useState(0);
+  React.useEffect(() => {
+    setShown(0);
+    if (!text) return;
+    let i = 0;
+    const t = setInterval(() => {
+      i++;
+      setShown(i);
+      if (i >= text.length) clearInterval(t);
+    }, speed);
+    return () => clearInterval(t);
+  }, [text]);
+  return React.createElement(React.Fragment, null, text.slice(0, shown));
+}
+function WhyOverlay({
+  whyPattern,
+  p,
+  onClose
+}) {
+  const [generating, setGenerating] = React.useState(true);
+  const raw = WHY_PATTERNS[whyPattern] || 'This metric shows the strongest week-over-week variation in your personal data.';
+  const parts = raw.split('. ').map(s => s.trim()).filter(Boolean);
+  const s0 = parts[0] ? parts[0] + (parts[0].endsWith('.') ? '' : '.') : '';
+  const s1 = parts.slice(1).join('. ').trim();
+  const statMatch = raw.match(/([\d.]+\s*(?:%|bpm|min|h\b|×|pts?\b|g\b|ml\b))/i);
+  const stat = statMatch ? statMatch[0] : null;
+  React.useEffect(() => {
+    const t = setTimeout(() => setGenerating(false), 600);
+    return () => clearTimeout(t);
+  }, [whyPattern]);
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      inset: 0,
+      zIndex: 30,
+      background: T.bg,
+      display: 'flex',
+      flexDirection: 'column',
+      animation: 'fadeInUp 0.22s ease-out'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: `linear-gradient(160deg, ${p.color}20 0%, ${T.bg} 100%)`,
+      padding: '20px 20px 26px',
+      flexShrink: 0
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'flex-start',
+      justifyContent: 'space-between',
+      marginBottom: 16
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: 5,
+      background: p.color,
+      borderRadius: 20,
+      padding: '4px 11px'
+    }
+  }, /*#__PURE__*/React.createElement("svg", {
+    width: "9",
+    height: "9",
+    viewBox: "0 0 12 12",
+    fill: "white"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M6 0.5L7.2 4H11L8 6.2 9 9.8 6 7.6 3 9.8 4 6.2 1 4h3.8L6 0.5z"
+  })), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: T.sans,
+      fontSize: 10,
+      color: '#fff',
+      fontWeight: 700,
+      letterSpacing: 0.7
+    }
+  }, "AI ANALYSIS")), /*#__PURE__*/React.createElement("button", {
+    onClick: onClose,
+    style: {
+      background: `${p.color}18`,
+      border: 'none',
+      cursor: 'pointer',
+      padding: 7,
+      borderRadius: 999,
+      display: 'flex'
+    }
+  }, /*#__PURE__*/React.createElement(CloseIcon, null))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: T.serif,
+      fontSize: 26,
+      color: T.ink,
+      lineHeight: 1.18,
+      letterSpacing: -0.4
+    }
+  }, whyPattern), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: T.sans,
+      fontSize: 11,
+      color: T.ink3,
+      marginTop: 5
+    }
+  }, "Pattern \xB7 ", p.title, " pillar")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      overflowY: 'auto',
+      padding: '2px 20px 36px'
+    }
+  }, generating ? /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 8,
+      padding: '20px 0'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 4
+    }
+  }, [0, 1, 2].map(i => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    style: {
+      width: 6,
+      height: 6,
+      borderRadius: 999,
+      background: p.color,
+      opacity: 0.7,
+      animation: `waveBar 1s ease-in-out ${i * 0.15}s infinite`
+    }
+  }))), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: T.sans,
+      fontSize: 13,
+      color: T.ink3
+    }
+  }, "Generating analysis\u2026")) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 18
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: T.sans,
+      fontSize: 10,
+      color: p.color,
+      textTransform: 'uppercase',
+      letterSpacing: 0.8,
+      fontWeight: 700,
+      marginBottom: 8
+    }
+  }, "What we see"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: T.sans,
+      fontSize: 14,
+      color: T.ink,
+      lineHeight: '23px'
+    }
+  }, /*#__PURE__*/React.createElement(TypewriterText, {
+    text: s0
+  }))), stat && /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: `${p.color}10`,
+      borderRadius: 16,
+      padding: '14px 16px',
+      marginBottom: 18,
+      borderLeft: `3px solid ${p.color}`,
+      display: 'flex',
+      alignItems: 'center',
+      gap: 14
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: T.serif,
+      fontSize: 30,
+      color: p.color,
+      letterSpacing: -0.6,
+      lineHeight: 1,
+      flexShrink: 0
+    }
+  }, stat), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: T.sans,
+      fontSize: 12,
+      color: T.ink2,
+      lineHeight: '19px'
+    }
+  }, "Measured across your personal history")), s1 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 18
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: T.sans,
+      fontSize: 10,
+      color: p.color,
+      textTransform: 'uppercase',
+      letterSpacing: 0.8,
+      fontWeight: 700,
+      marginBottom: 8
+    }
+  }, "The link"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: T.sans,
+      fontSize: 14,
+      color: T.ink,
+      lineHeight: '23px'
+    }
+  }, /*#__PURE__*/React.createElement(TypewriterText, {
+    text: s1 + (s1.endsWith('.') ? '' : '.'),
+    speed: 10
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: T.bg2,
+      borderRadius: 16,
+      padding: '14px 16px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: T.sans,
+      fontSize: 10,
+      color: T.ink3,
+      textTransform: 'uppercase',
+      letterSpacing: 0.8,
+      fontWeight: 600,
+      marginBottom: 8
+    }
+  }, "What you can do"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: T.sans,
+      fontSize: 13,
+      color: T.ink2,
+      lineHeight: '21px'
+    }
+  }, "Focus on this pattern over the next 7 days. Even small consistent changes can shift this metric meaningfully.")))));
+}
 function PaginatedGraph({
   history,
   color,
@@ -17617,48 +17855,89 @@ function PillarDetailSheet({
         display: 'flex',
         gap: 8,
         marginTop: 8,
-        alignItems: 'center'
+        alignItems: 'stretch'
       }
-    }, /*#__PURE__*/React.createElement("input", {
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        flex: 1,
+        background: T.input,
+        borderRadius: 10,
+        padding: '7px 10px',
+        border: `1.5px solid ${customFrom ? T.sand : T.div}`,
+        transition: 'border-color 0.15s'
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        fontFamily: T.sans,
+        fontSize: 9,
+        color: T.ink3,
+        textTransform: 'uppercase',
+        letterSpacing: 0.6,
+        fontWeight: 600,
+        marginBottom: 3
+      }
+    }, "From"), /*#__PURE__*/React.createElement("input", {
       type: "date",
       value: customFrom,
       onChange: e => setCustomFrom(e.target.value),
       max: customTo || '2026-05-20',
       style: {
-        flex: 1,
-        background: T.input,
+        background: 'transparent',
         border: 'none',
-        borderRadius: 8,
-        padding: '6px 10px',
+        padding: 0,
         fontFamily: T.sans,
         fontSize: 12,
         color: T.ink,
-        outline: 'none'
+        outline: 'none',
+        width: '100%',
+        cursor: 'pointer'
       }
-    }), /*#__PURE__*/React.createElement("span", {
+    })), /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: 'flex',
+        alignItems: 'center',
+        color: T.ink3,
+        fontSize: 14,
+        paddingTop: 14,
+        flexShrink: 0
+      }
+    }, "\u2192"), /*#__PURE__*/React.createElement("div", {
+      style: {
+        flex: 1,
+        background: T.input,
+        borderRadius: 10,
+        padding: '7px 10px',
+        border: `1.5px solid ${customTo ? T.sand : T.div}`,
+        transition: 'border-color 0.15s'
+      }
+    }, /*#__PURE__*/React.createElement("div", {
       style: {
         fontFamily: T.sans,
-        fontSize: 11,
-        color: T.ink3
+        fontSize: 9,
+        color: T.ink3,
+        textTransform: 'uppercase',
+        letterSpacing: 0.6,
+        fontWeight: 600,
+        marginBottom: 3
       }
-    }, "\u2192"), /*#__PURE__*/React.createElement("input", {
+    }, "To"), /*#__PURE__*/React.createElement("input", {
       type: "date",
       value: customTo,
       onChange: e => setCustomTo(e.target.value),
       min: customFrom,
       max: "2026-05-20",
       style: {
-        flex: 1,
-        background: T.input,
+        background: 'transparent',
         border: 'none',
-        borderRadius: 8,
-        padding: '6px 10px',
+        padding: 0,
         fontFamily: T.sans,
         fontSize: 12,
         color: T.ink,
-        outline: 'none'
+        outline: 'none',
+        width: '100%',
+        cursor: 'pointer'
       }
-    }))), /*#__PURE__*/React.createElement("div", {
+    })))), /*#__PURE__*/React.createElement("div", {
       style: {
         background: T.card,
         borderRadius: 16,
@@ -17675,7 +17954,7 @@ function PillarDetailSheet({
         marginBottom: 8
       }
     }, "Tap point \xB7 swipe for earlier weeks"), /*#__PURE__*/React.createElement(PaginatedGraph, {
-      history: history,
+      history: history30,
       color: p.color,
       unit: m.unit,
       range: range
@@ -17744,186 +18023,11 @@ function PillarDetailSheet({
       strokeWidth: "1.6",
       strokeLinecap: "round",
       strokeLinejoin: "round"
-    })))), whyPattern && (() => {
-      const raw = WHY_PATTERNS[whyPattern] || 'This metric shows the strongest week-over-week variation in your personal data.';
-      const parts = raw.split('. ').map(s => s.trim()).filter(Boolean);
-      const s0 = parts[0] ? parts[0] + (parts[0].endsWith('.') ? '' : '.') : '';
-      const s1 = parts.slice(1).join('. ').trim();
-      const statMatch = raw.match(/([\d.]+\s*(?:%|bpm|min|h\b|×|pts?\b|g\b|ml\b))/i);
-      const stat = statMatch ? statMatch[0] : null;
-      return /*#__PURE__*/React.createElement("div", {
-        style: {
-          position: 'absolute',
-          inset: 0,
-          zIndex: 30,
-          background: T.bg,
-          display: 'flex',
-          flexDirection: 'column',
-          animation: 'fadeInUp 0.22s ease-out'
-        }
-      }, /*#__PURE__*/React.createElement("div", {
-        style: {
-          background: `linear-gradient(160deg, ${p.color}20 0%, ${T.bg} 100%)`,
-          padding: '20px 20px 26px',
-          flexShrink: 0
-        }
-      }, /*#__PURE__*/React.createElement("div", {
-        style: {
-          display: 'flex',
-          alignItems: 'flex-start',
-          justifyContent: 'space-between',
-          marginBottom: 16
-        }
-      }, /*#__PURE__*/React.createElement("div", {
-        style: {
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: 5,
-          background: p.color,
-          borderRadius: 20,
-          padding: '4px 11px'
-        }
-      }, /*#__PURE__*/React.createElement("svg", {
-        width: "9",
-        height: "9",
-        viewBox: "0 0 12 12",
-        fill: "white"
-      }, /*#__PURE__*/React.createElement("path", {
-        d: "M6 0.5L7.2 4H11L8 6.2 9 9.8 6 7.6 3 9.8 4 6.2 1 4h3.8L6 0.5z"
-      })), /*#__PURE__*/React.createElement("span", {
-        style: {
-          fontFamily: T.sans,
-          fontSize: 10,
-          color: '#fff',
-          fontWeight: 700,
-          letterSpacing: 0.7
-        }
-      }, "AI ANALYSIS")), /*#__PURE__*/React.createElement("button", {
-        onClick: () => setWhyPattern(null),
-        style: {
-          background: `${p.color}18`,
-          border: 'none',
-          cursor: 'pointer',
-          padding: 7,
-          borderRadius: 999,
-          color: T.ink2,
-          display: 'flex'
-        }
-      }, /*#__PURE__*/React.createElement(CloseIcon, null))), /*#__PURE__*/React.createElement("div", {
-        style: {
-          fontFamily: T.serif,
-          fontSize: 26,
-          color: T.ink,
-          lineHeight: 1.18,
-          letterSpacing: -0.4
-        }
-      }, whyPattern), /*#__PURE__*/React.createElement("div", {
-        style: {
-          fontFamily: T.sans,
-          fontSize: 11,
-          color: T.ink3,
-          marginTop: 5
-        }
-      }, "Pattern \xB7 ", p.title, " pillar")), /*#__PURE__*/React.createElement("div", {
-        style: {
-          flex: 1,
-          overflowY: 'auto',
-          padding: '2px 20px 36px'
-        }
-      }, /*#__PURE__*/React.createElement("div", {
-        style: {
-          marginBottom: 18
-        }
-      }, /*#__PURE__*/React.createElement("div", {
-        style: {
-          fontFamily: T.sans,
-          fontSize: 10,
-          color: p.color,
-          textTransform: 'uppercase',
-          letterSpacing: 0.8,
-          fontWeight: 700,
-          marginBottom: 8
-        }
-      }, "What we see"), /*#__PURE__*/React.createElement("div", {
-        style: {
-          fontFamily: T.sans,
-          fontSize: 14,
-          color: T.ink,
-          lineHeight: '23px'
-        }
-      }, s0)), stat && /*#__PURE__*/React.createElement("div", {
-        style: {
-          background: `${p.color}10`,
-          borderRadius: 16,
-          padding: '14px 16px',
-          marginBottom: 18,
-          borderLeft: `3px solid ${p.color}`,
-          display: 'flex',
-          alignItems: 'center',
-          gap: 14
-        }
-      }, /*#__PURE__*/React.createElement("div", {
-        style: {
-          fontFamily: T.serif,
-          fontSize: 30,
-          color: p.color,
-          letterSpacing: -0.6,
-          lineHeight: 1,
-          flexShrink: 0
-        }
-      }, stat), /*#__PURE__*/React.createElement("div", {
-        style: {
-          fontFamily: T.sans,
-          fontSize: 12,
-          color: T.ink2,
-          lineHeight: '19px'
-        }
-      }, "Measured across your personal history")), s1 && /*#__PURE__*/React.createElement("div", {
-        style: {
-          marginBottom: 18
-        }
-      }, /*#__PURE__*/React.createElement("div", {
-        style: {
-          fontFamily: T.sans,
-          fontSize: 10,
-          color: p.color,
-          textTransform: 'uppercase',
-          letterSpacing: 0.8,
-          fontWeight: 700,
-          marginBottom: 8
-        }
-      }, "The link"), /*#__PURE__*/React.createElement("div", {
-        style: {
-          fontFamily: T.sans,
-          fontSize: 14,
-          color: T.ink,
-          lineHeight: '23px'
-        }
-      }, s1, s1.endsWith('.') ? '' : '.')), /*#__PURE__*/React.createElement("div", {
-        style: {
-          background: T.bg2,
-          borderRadius: 16,
-          padding: '14px 16px'
-        }
-      }, /*#__PURE__*/React.createElement("div", {
-        style: {
-          fontFamily: T.sans,
-          fontSize: 10,
-          color: T.ink3,
-          textTransform: 'uppercase',
-          letterSpacing: 0.8,
-          fontWeight: 600,
-          marginBottom: 8
-        }
-      }, "What you can do"), /*#__PURE__*/React.createElement("div", {
-        style: {
-          fontFamily: T.sans,
-          fontSize: 13,
-          color: T.ink2,
-          lineHeight: '21px'
-        }
-      }, "Focus on this pattern over the next 7 days. Even small consistent changes can shift this metric meaningfully."))));
-    })());
+    })))), whyPattern && /*#__PURE__*/React.createElement(WhyOverlay, {
+      whyPattern: whyPattern,
+      p: p,
+      onClose: () => setWhyPattern(null)
+    }));
   }
 
   // ── List view ──
@@ -19591,7 +19695,6 @@ function ProfileIcon({
 Object.assign(window, {
   App
 });
-
 // HealthCubed — onboarding flow (Phase 1, 2, 3)
 // Single component drives 17 screens. Returns {go(stepId), state}.
 
@@ -25094,7 +25197,7 @@ const SEED_INTERACTIONS = [{
   name: 'Sam K.',
   duration: '20 min',
   note: 'Coffee catch-up — felt good.',
-  color: '#E8C5A8',
+  color: T.sage,
   type: 'In-person',
   depth: 'Casual',
   time: '9:30 am',
@@ -25104,7 +25207,7 @@ const SEED_INTERACTIONS = [{
   name: 'Maya R.',
   duration: '1 hr+',
   note: 'Long walk, deep convo.',
-  color: '#B5C8B8',
+  color: T.mist,
   type: 'In-person',
   depth: 'Deep',
   time: '2:00 pm',
@@ -25114,7 +25217,7 @@ const SEED_INTERACTIONS = [{
   name: 'Dad',
   duration: '5–15 min',
   note: 'Quick call, checked in.',
-  color: '#A3B5C0',
+  color: T.clay,
   type: 'Call',
   depth: 'Meaningful',
   time: '7:10 pm',
@@ -26310,48 +26413,89 @@ function GoalsScreen({
       display: 'flex',
       gap: 8,
       padding: '0 16px 12px',
-      alignItems: 'center'
+      alignItems: 'stretch'
     }
-  }, /*#__PURE__*/React.createElement("input", {
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      background: T.input,
+      borderRadius: 10,
+      padding: '7px 10px',
+      border: `1.5px solid ${customFrom ? T.sand : T.div}`,
+      transition: 'border-color 0.15s'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: T.sans,
+      fontSize: 9,
+      color: T.ink3,
+      textTransform: 'uppercase',
+      letterSpacing: 0.6,
+      fontWeight: 600,
+      marginBottom: 3
+    }
+  }, "From"), /*#__PURE__*/React.createElement("input", {
     type: "date",
     value: customFrom,
     onChange: e => setCustomFrom(e.target.value),
     max: customTo || '2026-05-20',
     style: {
-      flex: 1,
-      background: T.input,
+      background: 'transparent',
       border: 'none',
-      borderRadius: 8,
-      padding: '6px 10px',
+      padding: 0,
       fontFamily: T.sans,
       fontSize: 12,
       color: T.ink,
-      outline: 'none'
+      outline: 'none',
+      width: '100%',
+      cursor: 'pointer'
     }
-  }), /*#__PURE__*/React.createElement("span", {
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      color: T.ink3,
+      fontSize: 14,
+      paddingTop: 14,
+      flexShrink: 0
+    }
+  }, "\u2192"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      background: T.input,
+      borderRadius: 10,
+      padding: '7px 10px',
+      border: `1.5px solid ${customTo ? T.sand : T.div}`,
+      transition: 'border-color 0.15s'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: T.sans,
-      fontSize: 11,
-      color: T.ink3
+      fontSize: 9,
+      color: T.ink3,
+      textTransform: 'uppercase',
+      letterSpacing: 0.6,
+      fontWeight: 600,
+      marginBottom: 3
     }
-  }, "\u2192"), /*#__PURE__*/React.createElement("input", {
+  }, "To"), /*#__PURE__*/React.createElement("input", {
     type: "date",
     value: customTo,
     onChange: e => setCustomTo(e.target.value),
     min: customFrom,
     max: "2026-05-20",
     style: {
-      flex: 1,
-      background: T.input,
+      background: 'transparent',
       border: 'none',
-      borderRadius: 8,
-      padding: '6px 10px',
+      padding: 0,
       fontFamily: T.sans,
       fontSize: 12,
       color: T.ink,
-      outline: 'none'
+      outline: 'none',
+      width: '100%',
+      cursor: 'pointer'
     }
-  })), /*#__PURE__*/React.createElement("div", {
+  }))), /*#__PURE__*/React.createElement("div", {
     style: {
       padding: '4px 16px 16px',
       display: 'flex',
@@ -31349,6 +31493,11 @@ const miniStepBtn = {
 Object.assign(window, {
   ProfileScreen
 });
+
+var appRoot = ReactDOM.createRoot(document.getElementById('root'));
+appRoot.render(React.createElement(ErrorBoundary, null,
+  React.createElement(IOSDevice, null, React.createElement(App))
+));
 </script>
   <script>
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }

@@ -2569,9 +2569,9 @@ function NutritionTab({ openSheet, showToast, isNew }) {
 
 // ─── SOCIAL ──────────────────────────────────────────────
 const SEED_INTERACTIONS = [
-  { id: 1, name: 'Sam K.', duration: '20 min', note: 'Coffee catch-up — felt good.', color: '#E8C5A8', type: 'In-person', depth: 'Casual', time: '9:30 am', lift: 4 },
-  { id: 2, name: 'Maya R.', duration: '1 hr+', note: 'Long walk, deep convo.', color: '#B5C8B8', type: 'In-person', depth: 'Deep', time: '2:00 pm', lift: 5 },
-  { id: 3, name: 'Dad', duration: '5–15 min', note: 'Quick call, checked in.', color: '#A3B5C0', type: 'Call', depth: 'Meaningful', time: '7:10 pm', lift: 3 },
+  { id: 1, name: 'Sam K.', duration: '20 min', note: 'Coffee catch-up — felt good.', color: T.sage, type: 'In-person', depth: 'Casual', time: '9:30 am', lift: 4 },
+  { id: 2, name: 'Maya R.', duration: '1 hr+', note: 'Long walk, deep convo.', color: T.mist, type: 'In-person', depth: 'Deep', time: '2:00 pm', lift: 5 },
+  { id: 3, name: 'Dad', duration: '5–15 min', note: 'Quick call, checked in.', color: T.clay, type: 'Call', depth: 'Meaningful', time: '7:10 pm', lift: 3 },
 ];
 
 function SocialTab({ openSheet, showToast, isNew }) {
@@ -3058,16 +3058,20 @@ function GoalsScreen({ user, openSheet }) {
             <RangePicker value={range} onChange={(r) => { setRange(r); if (r !== 'Custom') { setCustomFrom(''); setCustomTo(''); } }} />
           </div>
           {range === 'Custom' && (
-            <div style={{ display: 'flex', gap: 8, padding: '0 16px 12px', alignItems: 'center' }}>
-              <input type="date" value={customFrom} onChange={e => setCustomFrom(e.target.value)}
-                max={customTo || '2026-05-20'}
-                style={{ flex: 1, background: T.input, border: 'none', borderRadius: 8, padding: '6px 10px',
-                  fontFamily: T.sans, fontSize: 12, color: T.ink, outline: 'none' }} />
-              <span style={{ fontFamily: T.sans, fontSize: 11, color: T.ink3 }}>→</span>
-              <input type="date" value={customTo} onChange={e => setCustomTo(e.target.value)}
-                min={customFrom} max="2026-05-20"
-                style={{ flex: 1, background: T.input, border: 'none', borderRadius: 8, padding: '6px 10px',
-                  fontFamily: T.sans, fontSize: 12, color: T.ink, outline: 'none' }} />
+            <div style={{ display: 'flex', gap: 8, padding: '0 16px 12px', alignItems: 'stretch' }}>
+              <div style={{ flex: 1, background: T.input, borderRadius: 10, padding: '7px 10px', border: `1.5px solid ${customFrom ? T.sand : T.div}`, transition: 'border-color 0.15s' }}>
+                <div style={{ fontFamily: T.sans, fontSize: 9, color: T.ink3, textTransform: 'uppercase', letterSpacing: 0.6, fontWeight: 600, marginBottom: 3 }}>From</div>
+                <input type="date" value={customFrom} onChange={e => setCustomFrom(e.target.value)}
+                  max={customTo || '2026-05-20'}
+                  style={{ background: 'transparent', border: 'none', padding: 0, fontFamily: T.sans, fontSize: 12, color: T.ink, outline: 'none', width: '100%', cursor: 'pointer' }} />
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', color: T.ink3, fontSize: 14, paddingTop: 14, flexShrink: 0 }}>→</div>
+              <div style={{ flex: 1, background: T.input, borderRadius: 10, padding: '7px 10px', border: `1.5px solid ${customTo ? T.sand : T.div}`, transition: 'border-color 0.15s' }}>
+                <div style={{ fontFamily: T.sans, fontSize: 9, color: T.ink3, textTransform: 'uppercase', letterSpacing: 0.6, fontWeight: 600, marginBottom: 3 }}>To</div>
+                <input type="date" value={customTo} onChange={e => setCustomTo(e.target.value)}
+                  min={customFrom} max="2026-05-20"
+                  style={{ background: 'transparent', border: 'none', padding: 0, fontFamily: T.sans, fontSize: 12, color: T.ink, outline: 'none', width: '100%', cursor: 'pointer' }} />
+              </div>
             </div>
           )}
           <div style={{ padding: '4px 16px 16px', display: 'flex', flexDirection: 'column', gap: 12 }}>
