@@ -2034,7 +2034,7 @@ function App() {
   if (phase === 'signin') {
     return (
       <SignInScreen
-        onSignIn={(u) => { setUser(u); setPhase('main'); }}
+        onSignIn={(u) => { setUser(u); setPhase('main'); setTab('home'); }}
         onSignUp={() => setPhase('onboarding')}
         onBack={() => setPhase('welcome')} />
     );
@@ -2046,6 +2046,7 @@ function App() {
       <Onboarding onFinish={(d) => {
         setUser({ ...d, isNew: true });
         setPhase('main');
+        setTab('home');
       }} />
     );
   }
@@ -2056,7 +2057,7 @@ function App() {
   else if (tab === 'log') screen = <LogScreen user={user} openSheet={openSheet} />;
   else if (tab === 'goals') screen = <GoalsScreen user={user} openSheet={openSheet} />;
   else if (tab === 'journal') screen = <JournalScreen user={user} openSheet={openSheet} />;
-  else if (tab === 'profile') screen = <ProfileScreen user={user} onReset={() => { setPhase('welcome'); setUser(null); }} />;
+  else if (tab === 'profile') screen = <ProfileScreen user={user} onReset={() => { setPhase('welcome'); setUser(null); setTab('home'); }} />;
 
   const sheetHeights = { addFood: '82%', addInteraction: '86%', addWorkout: '88%', newGoal: '86%', biometric: '78%', nutrition: '78%', social: '78%' };
 

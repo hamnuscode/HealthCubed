@@ -6609,6 +6609,7 @@ function App() {
       onSignIn: u => {
         setUser(u);
         setPhase('main');
+        setTab('home');
       },
       onSignUp: () => setPhase('onboarding'),
       onBack: () => setPhase('welcome')
@@ -6624,6 +6625,7 @@ function App() {
           isNew: true
         });
         setPhase('main');
+        setTab('home');
       }
     });
   }
@@ -6648,6 +6650,7 @@ function App() {
     onReset: () => {
       setPhase('welcome');
       setUser(null);
+      setTab('home');
     }
   });
   const sheetHeights = {
