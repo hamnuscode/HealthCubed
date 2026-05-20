@@ -18509,21 +18509,8 @@ const miniStepBtn = {
 Object.assign(window, {
   ProfileScreen
 });
-
-class EB extends React.Component {
-  constructor(p){super(p);this.state={e:null};}
-  static getDerivedStateFromError(e){return{e};}
-  render(){
-    if(this.state.e) return React.createElement('div',
-      {style:{fontFamily:'monospace',color:'#fff',padding:40,whiteSpace:'pre-wrap'}},
-      'Error: '+this.state.e.message+'
-'+this.state.e.stack);
-    return this.props.children;
-  }
-}
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(React.createElement(EB,null,React.createElement(App)));
-
+var appRoot = ReactDOM.createRoot(document.getElementById("root"));
+appRoot.render(React.createElement(App));
   </script>
 </body>
 </html>
