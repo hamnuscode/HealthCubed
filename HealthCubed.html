@@ -106,8 +106,8 @@
 }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 100%; height: 100%; background: #1a1a1a; display: flex; align-items: center; justify-content: center; }
-    #root { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #1a1a1a; overflow: hidden; }
+    #root { width: 100%; height: 100%; overflow: hidden; }
     @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
     @keyframes tabFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
